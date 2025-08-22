@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, Date, ForeignKey, String, DateTime
 from sqlalchemy.sql import func
 from app.db.database import Base
-
+from sqlalchemy.orm import relationship
 # Dit is de Reservatie (Booking) tabel
 class Reservation(Base):
     __tablename__ = "reservations"
@@ -13,3 +13,6 @@ class Reservation(Base):
     check_in = Column(Date, nullable=False)         # incheckdatum
     check_out = Column(Date, nullable=False)        # uitcheckdatum
     created_at = Column(DateTime(timezone=True), server_default=func.now())  # aanmaakdatum
+
+    room_id = Column(Integer, ForeignKey("rooms.id"))
+    room = relationship("Room", back_populates="reservations")
